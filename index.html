@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Spotify’s Current Top Genres</title>
+
+  <!-- External CSS -->
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="favicon.ico" type="image/x-icon">
+
+  <!-- External Libraries -->
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+
+</head>
+
+<body>
+  <!-- Spotify-style Header -->
+  <header class="spotify-header">
+    <img 
+      src="https://upload.wikimedia.org/wikipedia/commons/1/19/Spotify_logo_without_text.svg"
+      alt="Spotify Logo" 
+      class="spotify-logo"
+    >
+    <h1 class="spotify-title">Spotify’s Current Top Genres</h1>
+  </header>
+
+  <!-- Genre Bubble Map -->
+  <section class="viz-section">
+    <svg id="bubbleMap" width="1000" height="800"></svg>
+  </section>
+
+  <!-- NEW POPUP BUTTON -->
+  <button id="openVideoModal" class="video-button">Watch Screencast</button>
+
+  <a href="Process Book.pdf" class="processbook-button">View Process Book (PDF)</a>
+
+  <!-- Modal (Genre Details) -->
+  <div id="artistModal" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <h2 id="modalGenreTitle"></h2>
+
+      <section id="artistListSection">
+        <h3>Top 10 Artists</h3>
+        <ul id="artistList"></ul>
+      </section>
+
+      <section id="gciSection">
+        <h3>Genre Concentration Index</h3>
+        <div id="gciContainer"></div>
+      </section>
+
+      <section id="efficiencyDashboard">
+        <h3>Influence Efficiency Map</h3>
+        <div id="efficiencyLegend" class="efficiency-legend"></div>
+        <div id="efficiencyContainer"></div>
+      </section>
+
+      <section id="popularityDashboard">
+        <h3>Popularity Curve</h3>
+
+        <!-- Keep inline flex styles -->
+        <div id="year-range-controls"
+             style="display: flex; flex-direction: column; align-items: center; gap: 10px; margin-bottom: 20px;">
+
+          <div style="display: flex; align-items: center; gap: 10px;">
+            <label>Start Year:</label>
+            <input type="range" id="startYearSlider" min="2010" max="2025" value="2010" style="width: 360px;">
+            <span id="startYearDisplay">2010</span>
+          </div>
+
+          <div style="display: flex; align-items: center; gap: 10px;">
+            <label>End Year:</label>
+            <input type="range" id="endYearSlider" min="2010" max="2025" value="2025" style="width: 360px;">
+            <span id="endYearDisplay">2025</span>
+          </div>
+
+        </div>
+
+        <div id="popularityContainer"></div>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- FULLSCREEN EFFICIENCY MAP -->
+  <div id="efficiencyFullscreen">
+    <span class="fullscreen-close" id="closeEfficiencyFullscreen">&times;</span>
+    <div id="efficiencyFullscreenContainer"></div>
+  </div>
+
+  <!-- VIDEO POPUP MODAL -->
+  <div id="videoModal" class="video-modal">
+    <div class="video-modal-content">
+      <span id="closeVideoModal" class="video-close">&times;</span>
+      <iframe id="videoFrame"
+        width="840"
+        height="472"
+        src="https://www.youtube.com/embed/93Bo9WEG_w0?si=36QsBdqe6p8HHmXw"
+        title="Screencast Video"
+        frameborder="0"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+        allowfullscreen>
+      </iframe>
+    </div>
+  </div>
+
+  <!-- JS Modules -->
+  <script src="scripts/industry_averages.js"></script>
+  <script src="scripts/popularity_compare.js"></script>
+  <script src="scripts/popularity_curve.js"></script>
+  <script src="scripts/gci.js"></script>
+  <script src="scripts/efficiency_map.js"></script>
+  <script src="scripts/bubble_map.js"></script>
+  <script src="scripts/main.js"></script>
+
+  <!-- POPUP MODAL JS -->
+  <script>
+    const openVideo = document.getElementById("openVideoModal");
+    const closeVideo = document.getElementById("closeVideoModal");
+    const videoModal = document.getElementById("videoModal");
+    const iframe = document.getElementById("videoFrame");
+
+    openVideo.onclick = () => {
+      videoModal.style.display = "block";
+    };
+
+    closeVideo.onclick = () => {
+      videoModal.style.display = "none";
+      iframe.src = iframe.src; // resets video
+    };
+
+    window.onclick = (event) => {
+      if (event.target == videoModal) {
+        videoModal.style.display = "none";
+        iframe.src = iframe.src;
+      }
+    };
+  </script>
+
+</body>
+</html>
